@@ -30,17 +30,74 @@ A full-stack web app that helps students and professionals discover online cours
 
 ```
 CareerCourse/
+├── .gitignore                      # Ignores local environment files and dependencies
+├── README.md                       # Project overview, setup, API, and deployment
+├── agent.md                        # AI-agent handoff: architecture and current-state notes
 ├── backend/
-│   ├── models/          # Course.js, User.js (Mongoose schemas)
-│   ├── routes/          # authRoutes.js, courseRoutes.js
-│   └── server.js        # Express entry point
+│   ├── middleware/
+│   │   ├── adminMiddleware.js      # Restricts protected operations to administrators
+│   │   └── authMiddleware.js       # Verifies bearer JWTs and sets req.user
+│   ├── models/
+│   │   ├── Course.js               # Mongoose course schema
+│   │   └── User.js                 # Mongoose user schema and role
+│   ├── routes/
+│   │   ├── authRoutes.js           # Registration and login endpoints
+│   │   └── courseRoutes.js         # Course listing, detail, and admin CRUD endpoints
+│   ├── .env                        # Local secrets/configuration (ignored by Git; create locally)
+│   ├── package.json                # Backend dependencies and npm scripts
+│   ├── package-lock.json           # Locked backend dependency versions
+│   └── server.js                   # Express setup, route mounting, DB connection, and listener
 └── frontend/
-    └── src/
-        ├── components/  # Navbar, Footer, ScrollToTop
-        └── pages/       # Home, Course, CourseDetails, CareerQuiz,
-                         # Login, Register, AdminDashboard, About,
-                         # Contact, PrivacyPolicy, Disclaimer
+    ├── public/
+    │   ├── favicon.svg             # Browser tab icon
+    │   └── icons.svg               # Static SVG icons
+    ├── src/
+    │   ├── assets/
+    │   │   ├── hero.png            # Landing-page image asset
+    │   │   ├── react.svg           # Starter asset
+    │   │   └── vite.svg            # Starter asset
+    │   ├── components/
+    │   │   ├── Footer.jsx          # Shared site footer
+    │   │   ├── Navbar.jsx          # Shared navigation and account links
+    │   │   ├── ProtectedAdminRoute.jsx # Client-side admin-page access check
+    │   │   └── ScrollToTop.jsx     # Resets scroll position on route changes
+    │   ├── pages/
+    │   │   ├── AdminLogin.jsx      # Administrator login page
+    │   │   ├── about.jsx           # About page
+    │   │   ├── admindashboard.jsx  # Admin course management dashboard
+    │   │   ├── adminform.jsx       # Course entry form
+    │   │   ├── carrerquiz.jsx      # Career quiz and course recommendations
+    │   │   ├── contact.jsx         # Contact page
+    │   │   ├── course.jsx          # Course catalog and client-side filters
+    │   │   ├── coursedetails.jsx   # Course details and enrollment link
+    │   │   ├── disclaimer.jsx      # Disclaimer page
+    │   │   ├── home.jsx            # Landing page
+    │   │   ├── login.jsx           # User login page
+    │   │   ├── privacypolicy.jsx   # Privacy policy page
+    │   │   └── register.jsx        # User registration page
+    │   ├── App.css                 # App-level styles
+    │   ├── App.jsx                 # Route declarations and shared page layout
+    │   ├── index.css               # Global styles and Tailwind CSS import
+    │   └── main.jsx                # React application entry point
+    ├── .gitignore                  # Frontend-specific ignores
+    ├── eslint.config.js            # ESLint configuration
+    ├── index.html                  # Vite HTML entry document
+    ├── package.json                # Frontend dependencies and npm scripts
+    ├── package-lock.json           # Locked frontend dependency versions
+    ├── README.md                   # Vite starter documentation
+    ├── vercel.json                 # Rewrites requests to support client-side routes
+    └── vite.config.js              # Vite, React, and Tailwind plugin configuration
 ```
+
+`node_modules/` and generated build output are not included in this tree. The backend `.env` file is a local-only file and must not be committed; create it using the variable names shown in [Getting Started](#getting-started).
+
+### How the application fits together
+
+The browser loads the React app from `frontend/src/main.jsx`. `App.jsx` uses React Router to select a page and keeps the shared navigation and footer around the routed content. Pages call the Express API directly using `fetch`; the current API base URL is the deployed Render service, as noted in [Getting Started](#getting-started).
+
+The backend starts in `backend/server.js`, connects to MongoDB using Mongoose, and mounts the authentication and course routers under `/api/auth` and `/api/courses`. The auth routes hash passwords when registering and return a signed JWT when logging in. Course reads are public. Course creation, editing, and deletion use the authentication middleware followed by the admin-role middleware. The browser also checks the saved role before displaying the protected admin dashboard, but backend middleware is the authorization boundary for API mutations.
+
+The frontend and backend have separate `package.json` files and are installed and run independently. The frontend has Vite build/lint scripts; the backend currently has a development script but no configured automated test suite.
 
 ## Data Models
 
@@ -70,8 +127,8 @@ CareerCourse/
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/yuvrajkatiyar/CareerCourse.git
-cd CareerCourse
+git clone 
+cd 
 ```
 
 ### 2. Run the backend
