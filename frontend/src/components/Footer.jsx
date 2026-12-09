@@ -3,134 +3,106 @@ import { GraduationCap } from "lucide-react";
 
 export default function Footer() {
   return (
-    <footer className="bg-gray-100 border-t mt-16">
-
-      <div className="max-w-6xl mx-auto px-6 py-10">
-
-        {/* TOP SECTION */}
-
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-10">
-
-          {/* LOGO SECTION */}
-
-          <div>
-
-            <Link
-              to="/"
-              className="flex  items-center gap-3 mb-4"
-            >
-
-              <div className="bg-indigo-600 p-2 rounded-xl">
-
-                <GraduationCap className="w-5 h-5 text-white" />
-
+    <footer className="bg-slate-950 text-slate-300 border-t border-slate-800/80 mt-auto">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
+          {/* BRAND */}
+          <div className="sm:col-span-2 lg:col-span-1">
+            <Link to="/" className="inline-flex items-center gap-2.5 mb-4">
+              <div className="bg-gradient-to-br from-indigo-500 to-violet-600 p-2 rounded-xl">
+                <GraduationCap className="w-5 h-5 text-white" aria-hidden="true" />
               </div>
-
-              <h2 className="text-xl font-bold text-black">
-                CareerCourse
-              </h2>
-
+              <span className="text-xl font-bold tracking-tight text-white">
+                Career<span className="text-indigo-400">Course</span>
+              </span>
             </Link>
-
-            <p className="text-sm text-gray-500 leading-7">
-              Discover the best online courses from top
-              platforms worldwide. Your future starts here.
+            <p className="text-sm text-slate-400 leading-relaxed max-w-xs">
+              Discover and compare curated online courses from top platforms
+              worldwide. Build skills tailored to your career goals.
             </p>
-
           </div>
-
-
 
           {/* COMPANY */}
-
           <div>
-
-            <h2 className="text-lg font-semibold mb-5 text-black">
+            <h2 className="text-xs font-semibold uppercase tracking-wider text-slate-200 mb-4">
               Company
             </h2>
-
-            <div className="flex flex-col gap-4 text-sm text-gray-500">
-
-              <a href="/about">About Us</a>
-
-              <a href="/contact">Contact Us</a>
-
-              {/* <a href="#">Careers</a> */}
-
-              {/* <a href="#">Blog</a> */}
-
-            </div>
-
+            <ul className="space-y-3 text-sm list-none m-0 p-0">
+              <li>
+                <Link
+                  to="/about"
+                  className="text-slate-400 hover:text-white transition-colors"
+                >
+                  About Us
+                </Link>
+              </li>
+              <li>
+                <Link
+                  to="/contact"
+                  className="text-slate-400 hover:text-white transition-colors"
+                >
+                  Contact Us
+                </Link>
+              </li>
+            </ul>
           </div>
-
-
 
           {/* RESOURCES */}
-
           <div>
-
-            <h2 className="text-lg font-semibold mb-5 text-black">
+            <h2 className="text-xs font-semibold uppercase tracking-wider text-slate-200 mb-4">
               Resources
             </h2>
-
-            <div className="flex flex-col gap-4 text-sm text-gray-500">
-
-              <Link to="/course">
-                Browse Courses
-              </Link>
-
-              <Link to="/carrerquiz">
-                Career Quiz
-              </Link>
-
-              {/* <a href="#">FAQ</a> */}
-
-              {/* <a href="#">Help Center</a> */}
-
-            </div>
-
+            <ul className="space-y-3 text-sm list-none m-0 p-0">
+              <li>
+                <Link
+                  to="/course"
+                  className="text-slate-400 hover:text-white transition-colors"
+                >
+                  Browse Courses
+                </Link>
+              </li>
+              <li>
+                <Link
+                  to="/carrerquiz"
+                  className="text-slate-400 hover:text-white transition-colors"
+                >
+                  Career Quiz
+                </Link>
+              </li>
+            </ul>
           </div>
-
-
 
           {/* LEGAL */}
-
           <div>
-
-            <h2 className="text-lg font-semibold mb-5 text-black">
+            <h2 className="text-xs font-semibold uppercase tracking-wider text-slate-200 mb-4">
               Legal
             </h2>
-
-            <div className="flex flex-col gap-4 text-sm text-gray-500">
-
-              <a href="/privacypolicy">Privacy Policy</a>
-
-              {/* <a href="#">Terms of Service</a> */}
-
-              {/* <a href="#">Cookie Policy</a> */}
-
-              <a href="/disclaimer">Disclaimer</a>
-
-            </div>
-
+            <ul className="space-y-3 text-sm list-none m-0 p-0">
+              <li>
+                <Link
+                  to="/privacypolicy"
+                  className="text-slate-400 hover:text-white transition-colors"
+                >
+                  Privacy Policy
+                </Link>
+              </li>
+              <li>
+                <Link
+                  to="/disclaimer"
+                  className="text-slate-400 hover:text-white transition-colors"
+                >
+                  Disclaimer
+                </Link>
+              </li>
+            </ul>
           </div>
-
         </div>
 
-
-
-        {/* BOTTOM */}
-
-        <div className="border-t mt-10 pt-6 text-center">
-
-          <p className="text-sm text-gray-500">
-            © 2026 CareerCourse. All rights reserved.
-          </p>
-
+        <div className="border-t border-slate-800/80 mt-12 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+          <p>© {new Date().getFullYear()} CareerCourse. All rights reserved.</p>
+          <p>Curated learning discovery across top global platforms.</p>
         </div>
-
       </div>
-
     </footer>
   );
 }

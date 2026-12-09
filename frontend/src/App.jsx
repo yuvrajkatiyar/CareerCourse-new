@@ -21,28 +21,29 @@ function App() {
     <BrowserRouter>
       <ScrollToTop />
       <Navbar />
-      <Routes>
-        <Route path="/" element={<HomePage />} />
-        <Route path="/admin-login" element={<AdminLogin />} />
-
-        <Route
-          path="/admindashboard"
-          element={
-            <ProtectedAdminRoute>
-              <AdminDashboard />
-            </ProtectedAdminRoute>
-          }
-        />
-        <Route path="/login" element={<Login />} />
-        <Route path="/carrerquiz" element={<CareerQuiz />} />
-        <Route path="/contact" element={<Contact />} />
-        <Route path="/register" element={<Register />} />
-        <Route path="/courses/:id" element={<CourseDetails />} />
-        <Route path="/course" element={<Course />} />
-        <Route path="/about" element={<About />} />
-        <Route path="/disclaimer" element={<Disclaimer />} />
-        <Route path="/privacypolicy" element={<Privacypolicy />} />
-      </Routes>
+      <main className="flex-1 flex flex-col">
+        <Routes>
+          <Route path="/" element={<HomePage />} />
+          <Route path="/admin-login" element={<AdminLogin />} />
+          <Route
+            path="/admindashboard"
+            element={
+              <ProtectedAdminRoute>
+                <AdminDashboard />
+              </ProtectedAdminRoute>
+            }
+          />
+          <Route path="/login" element={<Login />} />
+          <Route path="/carrerquiz" element={<CareerQuiz />} />
+          <Route path="/contact" element={<Contact />} />
+          <Route path="/register" element={<Register />} />
+          <Route path="/courses/:id" element={<CourseDetails />} />
+          <Route path="/course" element={<Course />} />
+          <Route path="/about" element={<About />} />
+          <Route path="/disclaimer" element={<Disclaimer />} />
+          <Route path="/privacypolicy" element={<Privacypolicy />} />
+        </Routes>
+      </main>
       <Footer />
     </BrowserRouter>
   );
