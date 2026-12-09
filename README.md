@@ -30,7 +30,7 @@ A full-stack web app that helps students and professionals discover online cours
 ## Project Structure
 
 ```
-CareerCourse/
+CareerCourse-new/
 ├── .gitignore                      # Ignores local environment files and dependencies
 ├── README.md                       # Project overview, setup, API, and deployment
 ├── backend/
@@ -65,7 +65,6 @@ CareerCourse/
     │   │   ├── AdminLogin.jsx      # Administrator login page
     │   │   ├── about.jsx           # About page
     │   │   ├── admindashboard.jsx  # Admin course management dashboard
-    │   │   ├── adminform.jsx       # Course entry form
     │   │   ├── carrerquiz.jsx      # Career quiz and course recommendations
     │   │   ├── contact.jsx         # Contact page
     │   │   ├── course.jsx          # Course catalog and client-side filters
@@ -75,10 +74,12 @@ CareerCourse/
     │   │   ├── login.jsx           # User login page
     │   │   ├── privacypolicy.jsx   # Privacy policy page
     │   │   └── register.jsx        # User registration page
+    │   ├── api.js                  # Builds backend API URLs from VITE_API_URL
     │   ├── App.css                 # App-level styles
     │   ├── App.jsx                 # Route declarations and shared page layout
     │   ├── index.css               # Global styles and Tailwind CSS import
     │   └── main.jsx                # React application entry point
+    ├── .env                        # Local frontend environment config (ignored by Git; create locally)
     ├── .gitignore                  # Frontend-specific ignores
     ├── eslint.config.js            # ESLint configuration
     ├── index.html                  # Vite HTML entry document
