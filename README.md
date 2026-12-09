@@ -2,9 +2,10 @@
 
 A full-stack web app that helps students and professionals discover online courses from platforms like Udemy, Coursera and YouTube, and find a learning path through a short career quiz.
 
-**Live demo:** [Career Course Website](https://career-course12.vercel.app/)  
+**Live demo:** [Career Course Website](https://career-course-new.vercel.app)  
 
-<img width="1915" height="969" alt="image" src="https://github.com/user-attachments/assets/4281e9b7-b11d-4999-9f53-2d32c95677af" />
+<img width="1920" height="4520" alt="image" src="https://github.com/user-attachments/assets/2baace38-d453-4932-af9b-901b7d7f3be3" />
+
 
 
 
