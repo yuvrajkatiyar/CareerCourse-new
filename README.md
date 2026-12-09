@@ -4,7 +4,8 @@ A full-stack web app that helps students and professionals discover online cours
 
 **Live demo:** [Career Course Website](https://career-course12.vercel.app/)  
 
-<img width="1915" height="971" alt="image" src="https://github.com/user-attachments/assets/95c3cbd0-f413-4399-a400-70f4294b67e6" />
+<img width="1915" height="969" alt="image" src="https://github.com/user-attachments/assets/4281e9b7-b11d-4999-9f53-2d32c95677af" />
+
 
 
 ## Features
@@ -32,7 +33,6 @@ A full-stack web app that helps students and professionals discover online cours
 CareerCourse/
 ├── .gitignore                      # Ignores local environment files and dependencies
 ├── README.md                       # Project overview, setup, API, and deployment
-├── agent.md                        # AI-agent handoff: architecture and current-state notes
 ├── backend/
 │   ├── middleware/
 │   │   ├── adminMiddleware.js      # Restricts protected operations to administrators
